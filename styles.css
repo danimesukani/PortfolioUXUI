@@ -160,16 +160,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   grid-column: 2;
   grid-row: 2;
   align-self: stretch;
-  /* Lock top of 'A' to the exact cap-height (1cap) of UX UI and bottom of 'T' to the baseline */
-  margin-bottom: 0.068em;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: max(13px, 0.168em);
+  padding-top: 0.06em;
+  padding-bottom: 0;
+  font-size: max(14px, 0.188em);
   font-weight: 900;
   line-height: 1;
   writing-mode: vertical-rl;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.045em;
   white-space: nowrap;
 }
 
