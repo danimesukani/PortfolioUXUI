@@ -159,16 +159,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__artist {
   grid-column: 2;
   grid-row: 2;
-  align-self: stretch;
+  align-self: end;
+  /* Lock top of 'A' to the exact cap-height (1cap) of UX UI and bottom of 'T' to the baseline */
+  height: 1cap;
+  margin-bottom: 0.068em;
   display: flex;
   align-items: center;
-  padding-top: 0.06em;
-  padding-bottom: 0;
-  font-size: max(14px, 0.188em);
+  justify-content: space-between;
+  font-size: max(13px, 0.168em);
   font-weight: 900;
   line-height: 1;
   writing-mode: vertical-rl;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
