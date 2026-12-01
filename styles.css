@@ -155,21 +155,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: 0.82;
   white-space: nowrap;
 }
+
 .hero__artist {
   grid-column: 2;
   grid-row: 2;
   align-self: stretch;
   display: flex;
   align-items: center;
-  /* Cinzel's capital letters sit slightly below the top of the em-box and above the bottom;
-     these two tiny paddings align the 'A' top and 'T' bottom to the exact cap-height & baseline of UX UI */
-  padding-top: 0.075em;
-  padding-bottom: 0.055em;
-  font-size: max(14px, 0.175em);
+  padding-top: 0.06em;
+  padding-bottom: 0;
+  font-size: max(14px, 0.188em);
   font-weight: 900;
   line-height: 1;
   writing-mode: vertical-rl;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.045em;
   white-space: nowrap;
 }
 
