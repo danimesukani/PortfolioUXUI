@@ -125,7 +125,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__title {
   --fs: clamp(70px, 17.36vw, 250px);
   position: relative;
-  display: grid; justify-items: start;
+  /*display: grid; justify-items: start;*/
+  display: inline-grid
   margin-top: clamp(28px, 4.6vw, 66px);
   font-family: var(--font-display);
   font-size: var(--fs);
