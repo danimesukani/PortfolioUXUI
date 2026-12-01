@@ -117,9 +117,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
     var(--purple);
 }
 
-.hero__star {
-  width: clamp(96px, 11vw, 159px);
-  filter: drop-shadow(0 0 18px rgba(216, 216, 246, 0.35));
+.hero {
+  position: relative;
+  min-height: clamp(540px, 48.68vw, 701px);
+  padding-top: clamp(72px, 13.4vw, 193px);
+  display: flex; flex-direction: column; align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(35, 32, 37, 0) 28%, var(--bg) 100%),
+    url("assets/svg/HeroPattern.svg") center top / 1440px auto no-repeat,
+    var(--purple);
 }
 
 .hero__title {
@@ -210,7 +217,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page { position: relative; isolation: isolate; overflow-x: clip; }
 .page::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
-  background: url("../assets/svg/Pagebackgroundpattern.svg") center top / 1440px auto repeat-y;
+  background: url("assets/svg/Pagebackgroundpattern.svg") center top / 1440px auto repeat-y;
 }
 .page::after {
   /* fade the pattern in from the hero */
