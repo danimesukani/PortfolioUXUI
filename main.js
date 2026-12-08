@@ -2,7 +2,8 @@
    Daniella Mohnachev — portfolio homepage (vanilla JS, no dependencies)
    1. Placeholder links     2. Hero intro animation
    3. Projects carousel     4. "Want to see more" scroll reveal
-   5. Skills marquee pause
+   5. Skills marquee pause  6. Nav state + active link
+   7. Cursor spotlight      8. Generic scroll reveal   9. Hero parallax
    ========================================================================== */
 (() => {
   'use strict';
@@ -144,6 +145,71 @@
       const paused = marquee.classList.toggle('is-paused');
       marqueeToggle.setAttribute('aria-pressed', String(paused));
       marqueeToggle.setAttribute('aria-label', paused ? 'Play skills animation' : 'Pause skills animation');
+    });
+  }
+
+  /* ---------- 6. Nav: glass gets denser on scroll + highlights the current section ---------- */
+  const nav = document.querySelector('[data-nav]');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    const targets = navLinks
+      .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+      .filter((item) => item.section);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        targets.forEach(({ link, section }) => {
+          const active = section === entry.target;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    targets.forEach(({ section }) => spy.observe(section));
+  }
+
+  /* ---------- 7. Cursor spotlight on project cards (pointer devices only) ---------- */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover && !prefersReducedMotion) {
+    document.querySelectorAll('[data-spot]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /* ---------- 8. Generic scroll reveal for [data-reveal] ---------- */
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if (reveals.length) {
+    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+      reveals.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach((el) => revealObserver.observe(el));
+    }
+  }
+
+  /* ---------- 9. Hero: the glow follows the cursor a little ---------- */
+  if (hero && canHover && !prefersReducedMotion) {
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
+      hero.style.setProperty('--py', ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3));
     });
   }
 })();
