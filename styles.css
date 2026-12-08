@@ -1,20 +1,13 @@
-/* ==========================================================================
-   Daniella Mohnachev — portfolio homepage  ·  v2 "Modern Gothic"
-   --------------------------------------------------------------------------
-   Idea: keep the gothic ornament (tracery, arches, chrome stars) but render it
-   with modern tools — deep violet-black base, glowing gradients, film grain,
-   glass surfaces with gradient hairline borders, and big editorial type.
-   ========================================================================== */
 
 :root {
   /* Colors */
-  --bg: #0f0b14;            /* near-black with a violet cast */
+  --bg: #0f0b14;          
   --bg-2: #17111d;
   --purple: #402755;
   --violet: #6b3fa0;
   --orchid: #b18fcf;
   --lavender: #d8d8f6;
-  --wine: #7a1f3d;          /* the "blood" accent — used only in glows */
+  --wine: #7a1f3d;         
   --ink: #1a1222;
   --white: #fff;
 
@@ -33,10 +26,7 @@
   --grad-btn: linear-gradient(135deg, #e9e3ff 0%, #b18fcf 100%);
   --hairline: linear-gradient(145deg, rgba(216,216,246,.55), rgba(177,143,207,.12) 38%, rgba(216,216,246,.05) 60%, rgba(177,143,207,.4));
 
-  /* Noise textures (generated, no image files needed).
-     --grain-gray : opaque grey noise, only used with mix-blend-mode on photos/gradients
-     --grain-soft : faint transparent specks, used as a plain layer on glass surfaces
-     --grain-dust : stronger transparent specks, the page-wide film-grain overlay   */
+  /* Noise textures (generated).*/
   --grain-gray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.23'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-dust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -81,10 +71,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .skip-link:focus { top: 12px; }
 
-/* ==========================================================================
-   PAGE-WIDE ATMOSPHERE
-   ========================================================================== */
-/* Soft coloured light that stays fixed while you scroll */
+
 .ambient {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -93,7 +80,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(60vw 50vw at 50% 110%, rgba(64, 39, 85, 0.5), transparent 70%),
     var(--bg);
 }
-/* Film grain over everything — static, so it costs almost nothing */
+
 .grain {
   position: fixed; inset: 0; z-index: 150; pointer-events: none;
   background: var(--grain-dust) 0 0 / 240px 240px;
@@ -101,7 +88,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ==========================================================================
-   NAV  (floating glass pill)
+   NAV 
    ========================================================================== */
 .nav {
   position: fixed; top: 14px; left: 0; right: 0; z-index: 100;
@@ -163,7 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --px: 0; --py: 0;
 }
 .hero::after {
-  /* film grain that roughens the glow (blends with the gradients behind it) */
+
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--grain-gray) 0 0 / 240px 240px;
   mix-blend-mode: overlay; opacity: 0.5;
@@ -178,7 +165,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(180deg, #2b1744 0%, #1a1026 55%, var(--bg) 100%);
   transition: background-position 0.4s;
 }
-/* HeroPattern.svg used as dark stained-glass tracery that multiplies into the glow */
+
 .hero__tracery {
   position: absolute; inset: 0;
   background: url("assets/svg/HeroPattern.svg") center top / 1440px auto no-repeat;
@@ -216,7 +203,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero__ux { grid-column: 1; grid-row: 2; position: relative; isolation: isolate; display: block; line-height: 0.82; white-space: nowrap; }
 .hero__ux::before {
-  /* soft violet light behind the big letters */
+
   content: ""; position: absolute; inset: -25% -12%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(139, 86, 200, 0.38), transparent 78%);
 }
@@ -228,7 +215,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--lavender);
 }
 
-/* split letters (created by main.js) — each letter gets a gradient fill */
+
 .ch { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.12em 0.01em; margin: -0.12em -0.01em; }
 .ch > i {
   display: inline-block; font-style: normal;
@@ -259,7 +246,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__scroll:hover { border-color: var(--lavender); background: rgba(216, 216, 246, 0.12); }
 @keyframes bob { 50% { transform: rotate(45deg) translate(3px, 3px); } }
 
-/* ---- Hero intro animation (only when JS is available) ---- */
+
 .js .hero__star { opacity: 0; transform: scale(0.35) rotate(-140deg); }
 .js .hero__bloom { opacity: 0; }
 .js .hero__name { opacity: 0; letter-spacing: 0.4em; clip-path: inset(0 100% 0 0); }
@@ -286,7 +273,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* ==========================================================================
-   PAGE BACKGROUND (gothic tracery behind projects / about)
+   PAGE BACKGROUND 
    ========================================================================== */
 .page { position: relative; isolation: isolate; overflow: clip; }
 .page__tracery {
@@ -299,14 +286,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, rgba(0, 0, 0, 0.3) 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, rgba(0, 0, 0, 0.3) 100%);
 }
-/* mirrored copy, so both tiles meet seamlessly; the seam is softened on both sides */
+
 .page__tracery--flip {
   top: 2257px; transform: scaleY(-1);
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 82%, rgba(0, 0, 0, 0.3) 100%);
   mask-image: linear-gradient(180deg, #000 0, #000 82%, rgba(0, 0, 0, 0.3) 100%);
 }
 .page::after {
-  /* coloured light pools over the tracery */
+
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(40vw 30vw at 12% 14%, rgba(107, 63, 160, 0.4), transparent 70%),
@@ -314,7 +301,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(44vw 34vw at 20% 78%, rgba(107, 63, 160, 0.3), transparent 70%);
 }
 
-/* small editorial labels above each section */
+
 .eyebrow {
   display: flex; align-items: center; gap: 14px; justify-content: flex-start;
   max-width: 1280px; margin: 0 auto 22px;
@@ -338,7 +325,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: grid; grid-template-columns: minmax(0, 853fr) minmax(0, 363fr);
   padding: clamp(14px, 2.6vw, 36px);
   border-radius: 32px;
-  /* gradient glass + grain, blended in one background stack */
+
   background:
     var(--grain-soft) 0 0 / 240px 240px,
     radial-gradient(70% 90% at 100% 0%, rgba(177, 143, 207, 0.22), transparent 60%),
@@ -347,14 +334,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   user-select: none;
 }
-/* gradient hairline border */
+
 .project::before {
   content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
   background: var(--hairline);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
-/* spotlight that follows the cursor (set by main.js) */
+
 .project::after {
   content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
   background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 0%), rgba(216, 216, 246, 0.13), transparent 60%);
@@ -438,7 +425,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .carousel__arrow:active { transform: scale(0.92); }
 
 /* ==========================================================================
-   WANT TO SEE MORE (scroll reveal)
+   WANT TO SEE MORE
    ========================================================================== */
 .more { padding: 0 var(--gutter) clamp(40px, 5.3vw, 77px); }
 .more__panel {
@@ -481,7 +468,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-browse:hover { background: var(--grad-btn); color: var(--ink); border-color: transparent; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(177, 143, 207, 0.45); }
 .btn-browse:active { transform: scale(0.97); }
 
-/* hidden start state (JS only) → revealed when .is-visible is added */
+/* hidden start state*/
 .js .more:not(.is-visible) .more__panel { clip-path: inset(0 50% 0 50% round 32px); opacity: 0; }
 .js .more.is-visible .more__panel { clip-path: inset(0 0 0 0 round 32px); opacity: 1; }
 .js .more__heading h2, .js .btn-browse { opacity: 0; transform: translateY(18px); }
@@ -613,7 +600,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 1.4s var(--ease);
 }
 .gamedev__veil {
-  /* violet colour-grade + fades into the page above and the footer below */
+
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
     linear-gradient(180deg, var(--bg) 0%, transparent 24%, transparent 70%, #0a070d 100%),
@@ -707,7 +694,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer__credit a:hover { color: var(--lavender); }
 
 /* ==========================================================================
-   SCROLL REVEAL (generic, JS only)
+   SCROLL REVEAL
    ========================================================================== */
 .js [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
@@ -761,9 +748,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .footer__credit { max-width: 60%; }
 }
 
-/* ==========================================================================
-   REDUCED MOTION — show everything immediately, stop loops
-   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -780,7 +765,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .js .more:not(.is-visible) .more__panel { clip-path: none; opacity: 1; }
   .about__portrait { animation: none; }
 
-  /* the skills strip becomes a static, wrapped list */
+
   .marquee { -webkit-mask-image: none; mask-image: none; height: auto; padding: 12px 0; }
   .marquee__track { width: auto; animation: none; }
   .marquee__group { flex-wrap: wrap; justify-content: center; row-gap: 12px; padding-right: 0; }
