@@ -1,23 +1,20 @@
 /* ==========================================================================
-   Daniella Mohnachev — portfolio homepage (vanilla JS, no dependencies)
-   1. Placeholder links     2. Hero intro animation
-   3. Projects carousel     4. "Want to see more" scroll reveal
-   5. Skills marquee pause  6. Nav state + active link
-   7. Cursor spotlight      8. Generic scroll reveal   9. Hero parallax
+Things left to fix:
+* about me section: add animations- mirror like animation for my photo.
+* check links
+* animation for the biggest projects section.
+* explore section- make the black box sized right for the door in the bg
    ========================================================================== */
 (() => {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Placeholder links ----------
-     Links that still point to "#" don't jump the page to the top while you
-     are building. Once you paste a real URL they work normally. */
+
   document.querySelectorAll('a[href="#"]').forEach((link) => {
     link.addEventListener('click', (event) => event.preventDefault());
   });
 
-  /* ---------- 2. Hero intro animation ---------- */
   const hero = document.querySelector('.hero');
 
   document.querySelectorAll('[data-split]').forEach((el) => {
@@ -43,12 +40,10 @@
 
   if (hero) {
     const start = () => requestAnimationFrame(() => hero.classList.add('is-ready'));
-    // Wait for the web fonts so the letters don't jump, but never wait more than 1.8s.
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 1800))]).then(start);
   }
 
-  /* ---------- 3. Projects carousel ---------- */
   const carousel = document.querySelector('[data-carousel]');
 
   if (carousel) {
@@ -67,7 +62,7 @@
       slides.forEach((slide, i) => {
         const active = i === current;
         slide.setAttribute('aria-hidden', String(!active));
-        slide.inert = !active; // keeps hidden slides' links out of the tab order
+        slide.inert = !active; 
       });
       dots.forEach((dot, i) => {
         const active = i === current;
@@ -81,7 +76,6 @@
     next.addEventListener('click', () => goTo(current + 1));
     dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
 
-    // Arrow keys / Home / End on the dot tablist
     carousel.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
       const keys = {
         ArrowRight: current + 1,
@@ -95,7 +89,6 @@
       }
     });
 
-    // Swipe on touch / drag with a pointer
     let startX = null;
     let startY = null;
     viewport.addEventListener('pointerdown', (event) => {
@@ -117,7 +110,6 @@
     goTo(0);
   }
 
-  /* ---------- 4. Scroll reveal ("Want to see more?") ---------- */
   const revealSections = document.querySelectorAll('[data-reveal-section]');
 
   if (revealSections.length) {
@@ -128,7 +120,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target); // reveal once
+            observer.unobserve(entry.target); 
           }
         });
       }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
@@ -136,7 +128,6 @@
     }
   }
 
-  /* ---------- 5. Skills marquee: pause / play ---------- */
   const marquee = document.querySelector('[data-marquee]');
   const marqueeToggle = document.querySelector('[data-marquee-toggle]');
 
@@ -148,7 +139,6 @@
     });
   }
 
-  /* ---------- 6. Nav: glass gets denser on scroll + highlights the current section ---------- */
   const nav = document.querySelector('[data-nav]');
   if (nav) {
     const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
@@ -174,7 +164,6 @@
     targets.forEach(({ section }) => spy.observe(section));
   }
 
-  /* ---------- 7. Cursor spotlight on project cards (pointer devices only) ---------- */
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (canHover && !prefersReducedMotion) {
     document.querySelectorAll('[data-spot]').forEach((card) => {
@@ -186,7 +175,6 @@
     });
   }
 
-  /* ---------- 8. Generic scroll reveal for [data-reveal] ---------- */
   const reveals = document.querySelectorAll('[data-reveal]');
   if (reveals.length) {
     if (!('IntersectionObserver' in window) || prefersReducedMotion) {
@@ -204,7 +192,6 @@
     }
   }
 
-  /* ---------- 9. Hero: the glow follows the cursor a little ---------- */
   if (hero && canHover && !prefersReducedMotion) {
     hero.addEventListener('pointermove', (event) => {
       const rect = hero.getBoundingClientRect();
