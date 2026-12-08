@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniella Mohnachev — UX UI Artist</title>
   <meta name="description" content="Portfolio of Daniella Mohnachev, a UX UI artist and digital artist with experience in video game design, branding, apps and websites.">
-  <meta name="theme-color" content="#232025">
+  <meta name="theme-color" content="#0f0b14">
   <link rel="icon" href="assets/img/logo.png">
 
-  <!-- Marks the page as JS-enabled so the intro animations only hide things when JS can reveal them -->
+  <!-- Marks the page as JS-enabled so intro animations only hide things when JS can reveal them -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Fonts: Cinzel (Google Fonts) + Clash Display (Fontshare) -->
+  <!-- Fonts: Cinzel + Cormorant Garamond (Google Fonts) and Clash Display (Fontshare) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
@@ -23,36 +23,38 @@
 
 <!--
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  🔗 LINK SLOTS — search this file for "LINK SLOT" to find them   ║
+  ║  🔗 LINK SLOTS — search this file for "LINK SLOT"                ║
   ╠══════════════════════════════════════════════════════════════════╣
-  ║   1. Download CV ................. nav (top right)               ║
-  ║   2. View The Project (Ninja) .... project slide 1               ║
-  ║   3. View The Project (Glowy) .... project slide 2               ║
-  ║   4. View The Project (Pawzzy) ... project slide 3               ║
-  ║   5. Browse All Of My Projects ... "Want to see more?" section   ║
-  ║   6. LinkedIn .................... about section                 ║
-  ║   7. Explore Gamedev Portfolio ... big door/EXPLORE banner       ║
-  ║   8. Footer: Project Showcase .... (pre-set to #projects)        ║
-  ║   9. Footer: Browse Full Portfolio                               ║
-  ║  10. Footer: About Me ............ (pre-set to #about)           ║
-  ║  11. Footer: Gamedev Portfolio                                   ║
-  ║                                                                  ║
-  ║  Replace href="#" with your URL. Links that open another site    ║
-  ║  should also get target="_blank" rel="noopener noreferrer".      ║
+  ║   1. Download CV            6. LinkedIn                          ║
+  ║   2. Ninja project          7. Explore Gamedev (still "#")       ║
+  ║   3. Glowy project          8. Footer: Project Showcase          ║
+  ║   4. Pawzzy project         9. Footer: Browse Full Portfolio     ║
+  ║   5. Browse all projects   10. Footer: About Me                  ║
+  ║                            11. Footer: Gamedev Portfolio          ║
   ╚══════════════════════════════════════════════════════════════════╝
 -->
 
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- Decorative page-wide layers: soft gradient light + film grain -->
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- ============================== NAV ============================== -->
-  <header class="nav">
-    <div class="nav__inner">
+  <header class="nav" data-nav>
+    <div class="nav__bar">
       <a class="nav__logo" href="#top" aria-label="Daniella Mohnachev — back to top">
-        <img src="assets/img/logo.png" alt="DM monogram" width="41" height="57">
+        <span class="nav__logo-crop"><img src="assets/img/logo.png" alt="DM monogram" width="403" height="535"></span>
       </a>
 
-      <!-- 🔗 LINK SLOT 1 — Download CV (path to your PDF, e.g. files/Daniella-Mohnachev-CV.pdf) -->
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#projects" data-nav-link>Work</a>
+        <a href="#about" data-nav-link>About</a>
+        <a href="#gamedev" data-nav-link>Gamedev</a>
+      </nav>
+
+      <!-- 🔗 LINK SLOT 1 — Download CV -->
       <a class="btn-cv" href="assets/CV.pdf" download data-link-slot="download-cv">
         <img src="assets/svg/DownloadIcon.svg" alt="" width="35" height="35">
         <span>Download CV</span>
@@ -62,7 +64,27 @@
 
   <!-- ============================== HERO ============================== -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <img class="hero__star" src="assets/img/star.png" alt="" width="159" height="159">
+    <!-- decorative backdrop: gradient light, gothic tracery, pointed arch -->
+    <div class="hero__bg" aria-hidden="true">
+      <span class="hero__aura"></span>
+      <span class="hero__tracery"></span>
+      <svg class="hero__arch" viewBox="0 0 800 700" fill="none" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="archStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d8d8f6" stop-opacity=".95"/>
+            <stop offset=".6" stop-color="#b18fcf" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#b18fcf" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path pathLength="1" d="M20 700V335C20 185 190 72 400 4C610 72 780 185 780 335V700" stroke="url(#archStroke)" stroke-width="1.4"/>
+        <path pathLength="1" d="M58 700V340C58 205 208 104 400 42C592 104 742 205 742 340V700" stroke="url(#archStroke)" stroke-width="1" stroke-opacity=".6"/>
+      </svg>
+    </div>
+
+    <div class="hero__star-wrap">
+      <span class="hero__bloom" aria-hidden="true"></span>
+      <img class="hero__star" src="assets/img/star.png" alt="" width="159" height="159">
+    </div>
 
     <h1 class="hero__title" id="hero-title">
       <span class="sr-only">Daniella Mohnachev, UX UI Artist</span>
@@ -70,24 +92,34 @@
       <span class="hero__ux" aria-hidden="true" data-split>ux ui</span>
       <span class="hero__artist" aria-hidden="true">artist</span>
     </h1>
+
+    <p class="hero__meta" aria-hidden="true">
+      <span>Branding</span><i></i><span>Game Design</span><i></i><span>Digital Art</span>
+    </p>
+
+    <a class="hero__scroll" href="#projects" aria-label="Scroll to projects"><span></span></a>
   </section>
 
   <main id="main" class="page">
+    <div class="page__tracery" aria-hidden="true"></div>
+    <div class="page__tracery page__tracery--flip" aria-hidden="true"></div>
 
     <!-- ========================== BEST PROJECTS ========================== -->
     <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <p class="eyebrow" aria-hidden="true" data-reveal><span>01</span><i></i>Selected work</p>
       <h2 class="sr-only" id="projects-heading">Best projects</h2>
 
-      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Best projects">
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Best projects" data-reveal>
         <div class="carousel__viewport" data-viewport>
           <div class="carousel__track" data-track>
 
             <!-- Slide 1 — Ninja -->
-            <article class="project" data-slide role="group" aria-roledescription="slide" aria-label="1 of 3: Ninja Rebranding">
+            <article class="project" data-slide data-spot role="group" aria-roledescription="slide" aria-label="1 of 3: Ninja Rebranding">
               <div class="project__media">
                 <img src="assets/img/NinjaProjectImage.png" alt="NINJA brand logo in white on a dark background with blue smoke" width="1398" height="880" draggable="false">
               </div>
               <div class="project__body">
+                <span class="project__index" aria-hidden="true">01<small>/03</small></span>
                 <h3 class="project__title">Ninja Rebranding</h3>
                 <p class="project__desc">A rebranding project for the NINJA brand. Includes a OnePage, Social Media Campaign, and a UX research presentation.</p>
                 <ul class="tags" aria-label="Project type">
@@ -103,11 +135,12 @@
             </article>
 
             <!-- Slide 2 — Glowy -->
-            <article class="project" data-slide role="group" aria-roledescription="slide" aria-label="2 of 3: Glowy">
+            <article class="project" data-slide data-spot role="group" aria-roledescription="slide" aria-label="2 of 3: Glowy">
               <div class="project__media">
                 <img src="assets/img/GlowyProjectImage.png" alt="Glowy app screens showing a calendar, meal tracking and daily progress on a pink background" width="1398" height="880" draggable="false" loading="lazy">
               </div>
               <div class="project__body">
+                <span class="project__index" aria-hidden="true">02<small>/03</small></span>
                 <h3 class="project__title">Glowy</h3>
                 <p class="project__desc">An end-to-end digital brand ecosystem: A mobile app experience with a high-converting landing page and a cohesive social media launch campaign.</p>
                 <ul class="tags" aria-label="Project type">
@@ -123,11 +156,12 @@
             </article>
 
             <!-- Slide 3 — Pawzzy -->
-            <article class="project" data-slide role="group" aria-roledescription="slide" aria-label="3 of 3: Pawzzy">
+            <article class="project" data-slide data-spot role="group" aria-roledescription="slide" aria-label="3 of 3: Pawzzy">
               <div class="project__media">
                 <img src="assets/img/PawzzyProjectImage.png" alt="Pawzzy pet shop website shown on a tablet and a phone next to the Pawzzy logo" width="1398" height="880" draggable="false" loading="lazy">
               </div>
               <div class="project__body">
+                <span class="project__index" aria-hidden="true">03<small>/03</small></span>
                 <h3 class="project__title">Pawzzy</h3>
                 <p class="project__desc">A research-driven UX/UI and branding ecosystem uniting a full website, scalable for desktop, tablet and mobile, as well as a one page experience.</p>
                 <ul class="tags" aria-label="Project type">
@@ -182,22 +216,24 @@
         </div>
 
         <!-- 🔗 LINK SLOT 5 — Browse All Of My Projects -->
-        <a class="btn-browse" href="https://daniellamohnachev3c6.myportfolio.com/">Browse All Of My Projects</a>
+        <a class="btn-browse" href="https://daniellamohnachev3c6.myportfolio.com/" data-link-slot="browse-projects">Browse All Of My Projects</a>
       </div>
     </section>
 
     <!-- ============================== ABOUT ============================== -->
     <section class="about" id="about" aria-labelledby="about-heading">
+      <p class="eyebrow eyebrow--center" aria-hidden="true" data-reveal><span>02</span><i></i>About me</p>
       <h2 class="sr-only" id="about-heading">About Daniella</h2>
 
-      <div class="about__top">
+      <div class="about__top" data-reveal>
+        <span class="about__aura" aria-hidden="true"></span>
         <p class="about__hello" aria-hidden="true">HELLO, I AM</p>
         <img class="about__portrait" src="assets/img/Portrait.png" alt="Portrait of Daniella, a woman with red hair resting her chin on her hand, inside an ornate black oval frame" width="686" height="686">
         <p class="about__name" aria-hidden="true">DANIELLA M.</p>
         <span class="sr-only">Hello, I am Daniella M.</span>
       </div>
 
-      <div class="about__text">
+      <div class="about__text" data-reveal>
         <p>I am Daniella, a passionate UX UI artist and digital artist with hands-on experience in video game design, complex systems, branding, and impactful apps and websites. I'm proficient in C#, HTML, CSS, SQL, and highly skilled in Figma, Adobe programs, Github, Azure, Krita, and Wix.</p>
         <p>Strong team player with a commitment to continuous learning and growth.</p>
 
@@ -209,7 +245,7 @@
         </a>
       </div>
 
-      <div class="skills" aria-labelledby="skills-title">
+      <div class="skills" aria-labelledby="skills-title" data-reveal>
         <h3 class="skills__title" id="skills-title">My Skills Include:</h3>
 
         <div class="marquee" data-marquee>
@@ -240,10 +276,11 @@
     </section>
 
     <!-- ========================== GAMEDEV PORTFOLIO ========================== -->
-    <section class="gamedev-wrap" aria-label="Gamedev portfolio">
+    <section class="gamedev-wrap" id="gamedev" aria-label="Gamedev portfolio">
       <!-- 🔗 LINK SLOT 7 — Explore Gamedev Portfolio (the whole banner is one link) -->
       <a class="gamedev" href="#" data-link-slot="gamedev">
         <img class="gamedev__bg" src="assets/img/GamedevPhoto.png" alt="" width="1440" height="769" loading="lazy">
+        <span class="gamedev__veil" aria-hidden="true"></span>
         <span class="gamedev__door" aria-hidden="true"></span>
         <span class="gamedev__text">
           <span class="gamedev__title">EXPLORE</span>
@@ -255,17 +292,18 @@
 
   <!-- ============================== FOOTER ============================== -->
   <footer class="footer">
+    <p class="footer__mark" aria-hidden="true">Daniella M.</p>
     <img class="footer__star" src="assets/img/FooterStar.png" alt="" width="512" height="512" loading="lazy">
 
     <div class="footer__inner">
       <nav aria-labelledby="footer-title">
         <p class="footer__title" id="footer-title">My Portfolio</p>
         <ul class="footer__links">
-          <!-- 🔗 LINK SLOT 8 — Project Showcase (currently jumps to the projects section) -->
+          <!-- 🔗 LINK SLOT 8 — Project Showcase -->
           <li><a href="#projects" data-link-slot="footer-showcase">Project Showcase</a></li>
           <!-- 🔗 LINK SLOT 9 — Browse Full Portfolio -->
           <li><a href="#" data-link-slot="footer-browse">Browse Full Portfolio</a></li>
-          <!-- 🔗 LINK SLOT 10 — About Me (currently jumps to the about section) -->
+          <!-- 🔗 LINK SLOT 10 — About Me -->
           <li><a href="#about" data-link-slot="footer-about">About Me</a></li>
           <!-- 🔗 LINK SLOT 11 — Gamedev Portfolio -->
           <li><a href="#" data-link-slot="footer-gamedev">Gamedev Portfolio</a></li>
@@ -273,7 +311,7 @@
       </nav>
 
       <p class="footer__credit">
-        Some images and decorative graphics on this site were designed by
+        © 2026 Daniella Mohnachev. Some images and decorative graphics on this site were designed by
         <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer">Freepik<span class="sr-only"> (opens in a new tab)</span></a>.
       </p>
     </div>
