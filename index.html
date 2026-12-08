@@ -10,7 +10,7 @@
 
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Fonts: Cinzel + Cormorant Garamond (Google Fonts) and Clash Display (Fontshare) -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -36,7 +36,6 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Decorative page-wide layers: soft gradient light + film grain -->
   <div class="ambient" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -53,7 +52,7 @@
         <a href="#gamedev" data-nav-link>Gamedev</a>
       </nav>
 
-      <!-- 🔗 LINK SLOT 1 — Download CV -->
+      <!-- LINK SLOT — Download CV -->
       <a class="btn-cv" href="assets/CV.pdf" download data-link-slot="download-cv">
         <img src="assets/svg/DownloadIcon.svg" alt="" width="35" height="35">
         <span>Download CV</span>
@@ -63,7 +62,6 @@
 
   <!-- ============================== HERO ============================== -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <!-- decorative backdrop: gradient light, gothic tracery, pointed arch -->
     <div class="hero__bg" aria-hidden="true">
       <span class="hero__aura"></span>
       <span class="hero__tracery"></span>
@@ -120,7 +118,7 @@
                 <ul class="tags" aria-label="Project type">
                   <li>Branding</li><li>UX UI</li><li>Social Media</li>
                 </ul>
-                <!-- 🔗 LINK SLOT 2 — View The Project (Ninja) -->
+                <!-- LINK SLOT — View The Project (Ninja) -->
                 <a class="btn-project" href="https://daniellamohnachev3c6.myportfolio.com/ninja-rebranding-group-project" data-link-slot="project-ninja">
                   <span>View The Project</span>
                   <img src="assets/svg/ArrowIcon.svg" alt="" width="23" height="22">
@@ -141,7 +139,7 @@
                 <ul class="tags" aria-label="Project type">
                   <li>Branding</li><li>UX UI</li><li>Social Media</li><li>App Design</li>
                 </ul>
-                <!-- 🔗 LINK SLOT 3 — View The Project (Glowy) -->
+                <!-- LINK SLOT — View The Project (Glowy) -->
                 <a class="btn-project" href="https://daniellamohnachev3c6.myportfolio.com/glowy-a-ux-ui-nutrition-app" data-link-slot="project-glowy">
                   <span>View The Project</span>
                   <img src="assets/svg/ArrowIcon.svg" alt="" width="23" height="22">
@@ -162,7 +160,7 @@
                 <ul class="tags" aria-label="Project type">
                   <li>Branding</li><li>UX UI</li><li>Web Design</li>
                 </ul>
-                <!-- 🔗 LINK SLOT 4 — View The Project (Pawzzy) -->
+                <!-- LINK SLOT — View The Project (Pawzzy) -->
                 <a class="btn-project" href="https://daniellamohnachev3c6.myportfolio.com/pawzzy-a-ux-ui-presentation" data-link-slot="project-pawzzy">
                   <span>View The Project</span>
                   <img src="assets/svg/ArrowIcon.svg" alt="" width="23" height="22">
@@ -210,7 +208,7 @@
           <img class="more__star" src="assets/svg/ActiveCarouselStar.svg" alt="" width="37" height="37">
         </div>
 
-        <!-- 🔗 LINK SLOT 5 — Browse All Of My Projects -->
+        <!-- LINK SLOT — Browse All Of My Projects -->
         <a class="btn-browse" href="https://daniellamohnachev3c6.myportfolio.com/" data-link-slot="browse-projects">Browse All Of My Projects</a>
       </div>
     </section>
@@ -232,7 +230,7 @@
         <p>I am Daniella, a passionate UX UI artist and digital artist with hands-on experience in video game design, complex systems, branding, and impactful apps and websites. I'm proficient in C#, HTML, CSS, SQL, and highly skilled in Figma, Adobe programs, Github, Azure, Krita, and Wix.</p>
         <p>Strong team player with a commitment to continuous learning and growth.</p>
 
-        <!-- 🔗 LINK SLOT 6 — LinkedIn profile -->
+        <!--LINK SLOT — LinkedIn profile -->
         <a class="btn-linkedin" href="https://www.linkedin.com/in/daniella-mohnachev/" data-link-slot="linkedin" target="_blank" rel="noopener noreferrer">
           <img src="assets/svg/KinkedIn.svg" alt="" width="22" height="22">
           <span>LinkedIn</span>
@@ -252,7 +250,6 @@
               <li>WordPress</li><li>Wix</li><li>Maya</li><li>Azure DevOps</li><li>IIS</li><li>Postman</li>
               <li>Github</li><li>Asana</li><li>Clickup</li>
             </ul>
-            <!-- Duplicate list for the seamless loop; hidden from assistive tech -->
             <ul class="marquee__group" aria-hidden="true">
               <li>Digital Art</li><li>UX UI</li><li>Graphic Design</li><li>Branding</li><li>Video Editing</li>
               <li>Game Design</li><li>Unity</li><li>C#</li><li>HTML</li><li>CSS</li><li>SQL</li><li>QA</li>
@@ -272,7 +269,7 @@
 
     <!-- ========================== GAMEDEV PORTFOLIO ========================== -->
     <section class="gamedev-wrap" id="gamedev" aria-label="Gamedev portfolio">
-      <!-- 🔗 LINK SLOT 7 — Explore Gamedev Portfolio (the whole banner is one link) -->
+      <!--LINK SLOT — Explore Gamedev Portfolio -->
       <a class="gamedev" href="#" data-link-slot="gamedev">
         <img class="gamedev__bg" src="assets/img/GamedevPhoto.png" alt="" width="1440" height="769" loading="lazy">
         <span class="gamedev__veil" aria-hidden="true"></span>
@@ -294,14 +291,14 @@
       <nav aria-labelledby="footer-title">
         <p class="footer__title" id="footer-title">My Portfolio</p>
         <ul class="footer__links">
-          <!-- 🔗 LINK SLOT 8 — Project Showcase -->
+          <!-- LINK SLOT— Project Showcase -->
           <li><a href="#projects" data-link-slot="footer-showcase">Project Showcase</a></li>
-          <!-- 🔗 LINK SLOT 9 — Browse Full Portfolio -->
-          <li><a href="#" data-link-slot="footer-browse">Browse Full Portfolio</a></li>
-          <!-- 🔗 LINK SLOT 10 — About Me -->
+          <!-- LINK SLOT — Browse Full Portfolio -->
+          <li><a href="#more__panel" data-link-slot="footer-browse">Browse Full Portfolio</a></li>
+          <!-- LINK SLOT — About Me -->
           <li><a href="#about" data-link-slot="footer-about">About Me</a></li>
-          <!-- 🔗 LINK SLOT 11 — Gamedev Portfolio -->
-          <li><a href="#" data-link-slot="footer-gamedev">Gamedev Portfolio</a></li>
+          <!-- LINK SLOT — Gamedev Portfolio -->
+          <li><a href="#gamedev" data-link-slot="footer-gamedev">Gamedev Portfolio</a></li>
         </ul>
       </nav>
 
