@@ -4,6 +4,8 @@ Things left to fix:
 * check links
 * animation for the biggest projects section.
 * explore section- make the black box sized right for the door in the bg
+* add a gamedev portfolio link even if its not ready yet
+* mobile- about me header isnt aligned well
    ========================================================================== */
 (() => {
   'use strict';
